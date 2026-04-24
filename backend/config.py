@@ -1,5 +1,7 @@
-from pydantic_settings import BaseSettings
 from typing import Optional
+
+from pydantic import Field
+from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
@@ -23,6 +25,9 @@ class Settings(BaseSettings):
     # AIops Telemetry server (optional)
     AIOPS_SERVER_URL: str = "http://localhost:7000"
     AIOPS_ENABLED: bool = True
+    # Guardrail thresholds for Docker/runtime monitoring (percentage 1-100)
+    AIOPS_CPU_THRESHOLD_PCT: int = Field(default=75, ge=1, le=100)
+    AIOPS_MEMORY_THRESHOLD_PCT: int = Field(default=75, ge=1, le=100)
 
     class Config:
         env_file = ".env"

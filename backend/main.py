@@ -250,4 +250,6 @@ async def health():
         "status": "ok",
         "pipeline_ready": rag_pipeline is not None,
         "langfuse_enabled": tracer.enabled,
+        "cpu_threshold_pct": settings.AIOPS_CPU_THRESHOLD_PCT,
+        "memory_threshold_pct": settings.AIOPS_MEMORY_THRESHOLD_PCT,
     }
