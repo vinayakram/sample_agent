@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     PAGERANK_ALPHA: float = 0.4  # Weight for PageRank vs similarity score
     SPECIAL_CHARACTER_DEMO_ERROR: bool = True
     SPECIAL_CHARACTER_DEMO_CHARS: str = "@#$%^&*"
+    CPU_THRESHOLD_PERCENT: int = 90
+    MEMORY_THRESHOLD_PERCENT: int = 85
     # Langfuse observability (optional)
     LANGFUSE_SECRET_KEY: Optional[str] = None
     LANGFUSE_PUBLIC_KEY: Optional[str] = None
