@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings
 from typing import Optional
 
@@ -23,6 +24,10 @@ class Settings(BaseSettings):
     # AIops Telemetry server (optional)
     AIOPS_SERVER_URL: str = "http://localhost:7000"
     AIOPS_ENABLED: bool = True
+    # Runtime guardrails for bounded breach detection (5m default window)
+    RUNTIME_CPU_THRESHOLD_PCT: float = Field(default=90.0, ge=10.0, le=100.0)
+    RUNTIME_MEMORY_THRESHOLD_PCT: float = Field(default=90.0, ge=10.0, le=100.0)
+    RUNTIME_GUARD_WINDOW_SECONDS: int = Field(default=300, ge=30, le=3600)
 
     class Config:
         env_file = ".env"
