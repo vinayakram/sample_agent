@@ -250,4 +250,8 @@ async def health():
         "status": "ok",
         "pipeline_ready": rag_pipeline is not None,
         "langfuse_enabled": tracer.enabled,
+        "resource_thresholds": {
+            "cpu_percent": settings.CPU_THRESHOLD_PERCENT,
+            "memory_percent": settings.MEMORY_THRESHOLD_PERCENT,
+        },
     }

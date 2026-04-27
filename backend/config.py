@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings
 from typing import Optional
 
@@ -23,6 +24,8 @@ class Settings(BaseSettings):
     # AIops Telemetry server (optional)
     AIOPS_SERVER_URL: str = "http://localhost:7000"
     AIOPS_ENABLED: bool = True
+    CPU_THRESHOLD_PERCENT: float = Field(default=98.0, ge=1.0, le=100.0)
+    MEMORY_THRESHOLD_PERCENT: float = Field(default=98.0, ge=1.0, le=100.0)
 
     class Config:
         env_file = ".env"
